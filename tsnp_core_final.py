@@ -271,11 +271,6 @@ def build_balanced(nodes, op):
     """
     对同类 AND/OR 连续运算链进行动态规划重构。
 
-    与旧版仅依据叶子数量估算深度不同，本版将每个操作数子树的
-    实际深度纳入代价。代价首先最小化累计同步补偿量
-        D = D_left + D_right + abs(T_left - T_right)
-    在累计补偿量相同时，依次选择延迟神经元较少、输出深度较小的结构。
-    保留操作数顺序，不改变表达式语义。
     """
     if not nodes:
         raise ValueError("build_balanced() requires at least one operand")
@@ -493,7 +488,7 @@ def compile_tsnp(ast, optimized=False):
 def simulate(sys, max_steps=50):
     """运行T-SNP系统的脉冲演化仿真
 
-    SNP系统语义(严格按论文):
+    SNP系统语义:
     - 每个时间步,所有神经元同步执行:
       (1) 检查规则并触发(消耗脉冲)
       (2) 所有触发产生的脉冲统一传递给后继
